@@ -24,9 +24,9 @@ const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
 function item(i){return `<div class=i data-v="${i.v}">${E[i.v]} ${esc(i.t)}${i.w?` <span class=w>(${esc(i.w)})</span>`:""}${i.n?` <span class=n>- ${esc(i.n)}</span>`:""}</div>`}
 function cards(){
  const c=[];
- D.katy.forEach(g=>c.push({sec:"Katy",title:g.group,items:g.items}));
- D.coffee.forEach(x=>c.push({sec:"Coffee",title:x.place+" - "+x.who,sub:x.note,items:x.orders.map(o=>({v:"",t:o}))}));
- D.places.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>c.push({sec:"Restaurants",title:p.name,rating:p.rating,sub:[p.note,p.addr,p.web].filter(Boolean).join(" | "),items:p.items}));
+ D.katy.forEach(g=>c.push({sec:"About Katy: colors, flowers, foods",title:g.group,items:g.items}));
+ D.coffee.forEach(x=>c.push({sec:"Coffee orders",title:x.place+" - "+x.who,sub:x.note,items:x.orders.map(o=>({v:"",t:o}))}));
+ D.places.slice().sort((a,b)=>a.name.localeCompare(b.name)).forEach(p=>c.push({sec:"Restaurants (A-Z)",title:p.name,rating:p.rating,sub:[p.note,p.addr,p.web].filter(Boolean).join(" | "),items:p.items}));
  return c}
 const ALL=cards();
 function render(){
